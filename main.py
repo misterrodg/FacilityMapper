@@ -52,8 +52,10 @@ def show_currency() -> None:
 
 
 def main():
+    already_refreshed = False
     if os.path.exists(CIFP_FILE_PATH) and not os.path.exists(DB_FILE_PATH):
         refresh_database()
+        already_refreshed = True
 
     parser = argparse.ArgumentParser(description="FacilityMapper")
     parser.add_argument(
@@ -83,7 +85,7 @@ def main():
     if should_purge:
         purge_vidmaps()
         purge_maplist()
-    if should_refresh:
+    if should_refresh and not already_refreshed:
         refresh_database()
 
     if not should_skip_draw:
